@@ -1,0 +1,37 @@
+name: "breaking"
+
+services:
+  app:
+    build:
+      context: ../
+      dockerfile: build/package/Dockerfile
+    container_name: app
+    restart: unless-stopped
+    depends_on:
+      - mongodb
+    networks:
+      - breaking_network
+
+  mongodb:
+    image: mongo:8.0.13
+    container_name: mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+      MONGO_INITDB_DATABASE: breaking
+    volumes:
+      - mongodb_data:/data/db
+      - ./mongo.js:/docker-entrypoint-initdb.d/mongo-init.js:ro
+    networks:
+      - breaking_network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  breaking_network:
+    driver: bridge

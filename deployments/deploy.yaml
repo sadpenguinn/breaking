@@ -1,0 +1,30 @@
+---
+- name: Deploy Breaking
+  hosts: breaking_server
+  become: yes
+  vars:
+    project_path: "/opt/breaking"
+    local_project_path: "../../"
+
+  tasks:
+    - name: Ensure project directory exists
+      file:
+        path: "{{ project_path }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copy entire project to server
+      synchronize:
+        src: "{{ local_project_path }}/"
+        dest: "{{ project_path }}/"
+        rsync_opts:
+          - "--exclude=.git"
+        recursive: yes
+
+    - name: Deploy
+      community.docker.docker_compose_v2:
+        project_src: "{{ project_path }}/deployments"
+        build: always
+        pull: always
+        state: present
+        recreate: always

@@ -1,0 +1,15 @@
+subscription:
+  rss:
+    - https://google.com/rss
+  youtube:
+    - hFWUH8FhwfeuiUH #channel id
+openai:
+  url: https://api.openai.com/v1
+  access_key: ...
+telegram:
+  bot_token: ...
+  channel_id: ...
+youtube:
+  access_key: ...
+mongo:
+  uri: mongodb://admin:password123@mongodb:27017
